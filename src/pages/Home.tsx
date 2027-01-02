@@ -1,15 +1,16 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, CalendarCheck, ChevronLeft, ChevronRight, Clock, HeartHandshake, MapPin, PawPrint, ShieldCheck, Sparkles, Stethoscope } from 'lucide-react';
+import { ArrowRight, CalendarCheck, ChevronLeft, ChevronRight, Clock, HeartHandshake, PawPrint, Phone, ShieldCheck, Sparkles, Stethoscope } from 'lucide-react';
 import { useApi } from '../hooks/useApi';
 import type { Servicio } from '../lib/api';
 import { CONTACTO, formatMoney } from '../lib/format';
+import { PHOTOS, unsplash } from '../lib/images';
 import { SectionTitle, ServiceIcon } from '../components/ui';
 
 const SLIDES = [
-  { img: '/img/hero-1.webp', title: 'Cuidamos a quien más querés', text: 'Atención veterinaria cercana y profesional para perros, gatos y mascotas pequeñas.' },
-  { img: '/img/hero-2.webp', title: 'Protegé su salud', text: 'Vacunas con carnet, controles de rutina y estudios por imágenes en el día.' },
-  { img: '/img/hero-3.webp', title: 'Mascotas limpitas, mascotas felices', text: 'Baño, corte y peluquería con productos suaves. Buscamos y entregamos a domicilio.' },
+  { img: unsplash(PHOTOS.heroAbrazo, 1800, 1000), title: 'Cuidamos a quien más querés', text: 'Atención veterinaria cercana y profesional para perros, gatos y mascotas pequeñas.' },
+  { img: unsplash(PHOTOS.heroConsulta, 1800, 1000), title: 'Protegé su salud', text: 'Vacunas con carnet, controles de rutina y estudios por imágenes en el día.' },
+  { img: unsplash(PHOTOS.heroJuego, 1800, 1000), title: 'Más años juntos, más felices', text: 'Prevención, buena alimentación y seguimiento para que disfruten cada etapa.' },
 ];
 
 function Hero() {
@@ -134,7 +135,7 @@ export default function Home() {
 
       <section className="container-page mt-24 grid items-center gap-10 lg:grid-cols-2">
         <div className="relative">
-          <img src="/img/care-dog.webp" alt="Veterinaria sosteniendo un cachorro" loading="lazy" className="aspect-[4/3] w-full rounded-[2rem] object-cover shadow-lg" />
+          <img src={unsplash(PHOTOS.cuidado, 1200, 900)} alt="Persona abrazando a su perro" loading="lazy" className="aspect-[4/3] w-full rounded-[2rem] object-cover shadow-lg" />
           <div className="absolute -bottom-6 left-6 rounded-2xl bg-white p-4 shadow-lg sm:left-auto sm:-right-6">
             <p className="font-display text-3xl font-semibold text-brand-600">+30</p>
             <p className="text-xs font-bold text-brand-800/70">años de experiencia</p>
@@ -166,31 +167,33 @@ export default function Home() {
       </section>
 
       <section className="container-page mt-24">
-        <div className="grid gap-6 rounded-[2rem] bg-brand-100 p-8 sm:p-12 lg:grid-cols-3">
-          <div className="lg:col-span-1">
-            <p className="eyebrow mb-2">Visitanos</p>
-            <h2 className="text-3xl font-semibold text-brand-900">Te esperamos</h2>
-            <p className="mt-3 flex gap-2 text-brand-800/80">
-              <MapPin className="mt-1 size-4 shrink-0" /> {CONTACTO.direccion}
-            </p>
-            <ul className="mt-4 space-y-1.5 text-sm text-brand-800/80">
+        <div className="relative isolate overflow-hidden rounded-[2rem] bg-brand-800 px-6 py-12 text-white sm:px-12">
+          <img src={unsplash(PHOTOS.gato, 1600, 700)} alt="" loading="lazy" className="absolute inset-0 -z-10 size-full object-cover opacity-25" />
+          <div className="grid items-center gap-10 lg:grid-cols-5">
+            <div className="lg:col-span-3">
+              <p className="mb-2 text-xs font-extrabold tracking-[0.18em] text-brand-200 uppercase">Horarios</p>
+              <h2 className="text-3xl font-semibold sm:text-4xl">¿Tu mascota necesita atención?</h2>
+              <p className="mt-3 max-w-lg text-white/80">Reservá online cuando quieras o escribinos por WhatsApp. Si es una urgencia, llamanos y te indicamos qué hacer.</p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <Link to="/reservar" className="btn bg-white px-6 py-3 text-brand-800 hover:bg-brand-100">
+                  <CalendarCheck className="size-5" /> Reservar turno
+                </Link>
+                <Link to="/contacto" className="btn border border-white/40 px-6 py-3 text-white hover:bg-white/10">
+                  Escribinos
+                </Link>
+              </div>
+            </div>
+            <ul className="space-y-3 rounded-3xl bg-white/10 p-6 backdrop-blur lg:col-span-2">
               {CONTACTO.horarios.map((h) => (
-                <li key={h} className="flex gap-2">
-                  <Clock className="mt-0.5 size-4 shrink-0" /> {h}
+                <li key={h} className="flex items-center gap-3 text-sm font-semibold">
+                  <Clock className="size-4 shrink-0 text-brand-200" /> {h}
                 </li>
               ))}
+              <li className="flex items-center gap-3 border-t border-white/15 pt-3 text-sm font-semibold">
+                <Phone className="size-4 shrink-0 text-brand-200" /> Urgencias: {CONTACTO.telefono}
+              </li>
             </ul>
-            <Link to="/contacto" className="btn-secondary mt-6">
-              Escribinos
-            </Link>
           </div>
-          <iframe
-            title="Mapa de PetCare"
-            src={CONTACTO.mapa}
-            className="h-72 w-full rounded-3xl border-0 lg:col-span-2 lg:h-full"
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-          />
         </div>
       </section>
     </>

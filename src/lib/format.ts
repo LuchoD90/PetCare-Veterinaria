@@ -39,7 +39,6 @@ export const CONTACTO = {
   telefono: '0800 420 0809',
   email: 'consultas.petcare@gmail.com',
   whatsapp: 'https://wa.link/0vg6rb',
-  direccion: 'Nordelta Centro Comercial, Tigre, Buenos Aires',
-  mapa: 'https://maps.google.com/maps?q=Nordelta%20Centro%20Comercial&z=15&output=embed',
+  direccion: 'Zona Norte, Buenos Aires',
   horarios: ['Lunes a viernes de 9 a 21', 'Sábados de 9 a 13 y de 17 a 21', 'Domingos cerrado'],
 };

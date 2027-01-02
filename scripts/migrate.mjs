@@ -96,12 +96,12 @@ create table if not exists mensajes (
 `;
 
 const SERVICIOS = [
-  ['consulta-clinica', 'Clínica y cirugía', 'Consultas clínicas, pequeñas cirugías, internación corta y seguimiento personalizado.', 'Atención de profesionales especializados en todas las áreas de la medicina veterinaria. Incluye revisión general, diagnóstico y plan de tratamiento.', 30, 18000, 'stethoscope', '/img/servicio-atencion.webp', 1],
-  ['vacunacion', 'Vacunación', 'Plan de vacunas con carnet y recordatorios. Asesoramos sobre requisitos para viajes.', 'Vacunas obligatorias y opcionales para perros y gatos, con carnet de vacunación y seguimiento del calendario.', 30, 15000, 'syringe', '/img/servicio-vacuna.webp', 2],
-  ['bano-peluqueria', 'Baño y peluquería', 'Baño, corte, peinado y corte de uñas. Buscamos y entregamos a domicilio.', 'Productos hipoalergénicos, secado con cuidado y corte según la raza. Consultá por el servicio de traslado.', 60, 22000, 'bath', '/img/servicio-bano.webp', 3],
-  ['radiologia-ecografia', 'Radiología y ecografía', 'Estudios por imágenes en el día para diagnosticar con precisión.', 'Radiografía digital y ecografía abdominal con informe del especialista.', 30, 35000, 'scan', '/img/servicio-radiografia.webp', 4],
-  ['farmacia', 'Farmacia veterinaria', 'Medicamentos y productos para el cuidado integral de tu mascota.', 'Te ayudamos con la receta y las dosis. Retirá en el local o consultá por envíos.', 30, 0, 'pill', '/img/servicio-farmacia.webp', 5],
-  ['pet-shop', 'Pet shop', 'Alimentos, juguetes y accesorios nacionales e importados.', 'Alimento balanceado para todas las etapas y razas, camas, cuchas, rascadores y más.', 30, 0, 'shopping-bag', '/img/servicio-petshop.webp', 6],
+  ['consulta-clinica', 'Clínica y cirugía', 'Consultas clínicas, pequeñas cirugías, internación corta y seguimiento personalizado.', 'Atención de profesionales especializados en todas las áreas de la medicina veterinaria. Incluye revisión general, diagnóstico y plan de tratamiento.', 30, 18000, 'stethoscope', 'https://images.unsplash.com/photo-1770836037289-e00e5f351d11?auto=format&fit=crop&q=75&w=900&h=600', 1],
+  ['vacunacion', 'Vacunación', 'Plan de vacunas con carnet y recordatorios. Asesoramos sobre requisitos para viajes.', 'Vacunas obligatorias y opcionales para perros y gatos, con carnet de vacunación y seguimiento del calendario.', 30, 15000, 'syringe', 'https://images.unsplash.com/photo-1770836037275-38b44e4b101f?auto=format&fit=crop&q=75&w=900&h=600', 2],
+  ['bano-peluqueria', 'Baño y peluquería', 'Baño, corte, peinado y corte de uñas. Buscamos y entregamos a domicilio.', 'Productos hipoalergénicos, secado con cuidado y corte según la raza. Consultá por el servicio de traslado.', 60, 22000, 'bath', 'https://images.unsplash.com/photo-1719464454959-9cf304ef4774?auto=format&fit=crop&q=75&w=900&h=600', 3],
+  ['radiologia-ecografia', 'Radiología y ecografía', 'Estudios por imágenes en el día para diagnosticar con precisión.', 'Radiografía digital y ecografía abdominal con informe del especialista.', 30, 35000, 'scan', 'https://images.unsplash.com/photo-1770836037183-e0b4471fe2c0?auto=format&fit=crop&q=75&w=900&h=600', 4],
+  ['farmacia', 'Farmacia veterinaria', 'Medicamentos y productos para el cuidado integral de tu mascota.', 'Te ayudamos con la receta y las dosis. Retirá en el local o consultá por envíos.', 30, 0, 'pill', 'https://images.unsplash.com/photo-1602052577122-f73b9710adba?auto=format&fit=crop&q=75&w=900&h=600', 5],
+  ['pet-shop', 'Pet shop', 'Alimentos, juguetes y accesorios nacionales e importados.', 'Alimento balanceado para todas las etapas y razas, camas, cuchas, rascadores y más.', 30, 0, 'shopping-bag', 'https://images.unsplash.com/photo-1591946614720-90a587da4a36?auto=format&fit=crop&q=75&w=900&h=600', 6],
 ];
 
 const PRODUCTOS = [
@@ -132,7 +132,7 @@ async function main() {
     for (const s of SERVICIOS) {
       await client.query(
         `insert into servicios (slug, nombre, descripcion, detalle, duracion_min, precio, icono, imagen, orden)
-         values ($1,$2,$3,$4,$5,$6,$7,$8,$9) on conflict (slug) do nothing`,
+         values ($1,$2,$3,$4,$5,$6,$7,$8,$9) on conflict (slug) do update set imagen = excluded.imagen`,
         s,
       );
     }

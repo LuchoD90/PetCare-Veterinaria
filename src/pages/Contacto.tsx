@@ -4,6 +4,7 @@ import { CheckCircle2, Clock, Mail, MapPin, Phone, Send } from 'lucide-react';
 import { api } from '../lib/api';
 import { useSession } from '../lib/auth';
 import { CONTACTO } from '../lib/format';
+import { PHOTOS, unsplash } from '../lib/images';
 import { SectionTitle } from '../components/ui';
 
 export default function Contacto() {
@@ -142,7 +143,12 @@ export default function Contacto() {
               </div>
             </div>
           </div>
-          <iframe title="Mapa de PetCare" src={CONTACTO.mapa} className="h-64 w-full rounded-3xl border-0" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+          <div className="relative overflow-hidden rounded-3xl">
+            <img src={unsplash(PHOTOS.gatoYPerro, 900, 600)} alt="Un gato y un perro descansando juntos" loading="lazy" className="aspect-[3/2] w-full object-cover" />
+            <a href={CONTACTO.whatsapp} target="_blank" rel="noreferrer" className="btn absolute right-4 bottom-4 left-4 bg-[#25d366] py-3 text-white shadow-lg hover:bg-[#1fb857]">
+              Escribinos por WhatsApp
+            </a>
+          </div>
         </aside>
       </div>
     </div>
