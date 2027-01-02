@@ -42,15 +42,23 @@ export default function Servicios() {
               <p className="mt-4 text-brand-800/80">{s.descripcion}</p>
               {s.detalle && <p className="mt-2 text-sm text-brand-800/65">{s.detalle}</p>}
               <div className="mt-6 flex flex-wrap items-center gap-3 text-sm">
-                <span className="badge bg-brand-100 text-brand-700">
-                  <Clock className="size-3.5" /> {s.duracion_min} min
-                </span>
+                {s.reservable && (
+                  <span className="badge bg-brand-100 text-brand-700">
+                    <Clock className="size-3.5" /> {s.duracion_min} min
+                  </span>
+                )}
                 <span className="badge bg-sage-100 text-sage-700">{s.precio > 0 ? `Desde ${formatMoney(s.precio)}` : 'Consultá en el local'}</span>
               </div>
               <div className="mt-auto pt-6">
-                <Link to={`/reservar?servicio=${s.slug}`} className="btn-primary">
-                  <CalendarCheck className="size-4" /> Reservar {s.nombre.toLowerCase()}
-                </Link>
+                {s.reservable ? (
+                  <Link to={`/reservar?servicio=${s.slug}`} className="btn-primary">
+                    <CalendarCheck className="size-4" /> Reservar turno
+                  </Link>
+                ) : (
+                  <Link to="/tienda" className="btn-secondary">
+                    Ver productos
+                  </Link>
+                )}
               </div>
             </div>
           </article>

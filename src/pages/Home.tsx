@@ -110,7 +110,7 @@ export default function Home() {
         </div>
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {(servicios ?? []).map((s) => (
-            <Link key={s.id} to={`/reservar?servicio=${s.slug}`} className="group card overflow-hidden transition hover:-translate-y-1 hover:shadow-lg">
+            <Link key={s.id} to={s.reservable ? `/reservar?servicio=${s.slug}` : '/tienda'} className="group card overflow-hidden transition hover:-translate-y-1 hover:shadow-lg">
               <div className="aspect-[16/10] overflow-hidden bg-brand-100">
                 {s.imagen && <img src={s.imagen} alt="" loading="lazy" className="size-full object-cover transition duration-500 group-hover:scale-105" />}
               </div>
@@ -123,7 +123,7 @@ export default function Home() {
                 <p className="mt-4 flex items-center justify-between text-sm">
                   <span className="font-bold text-brand-700">{s.precio > 0 ? `Desde ${formatMoney(s.precio)}` : 'Consultá en el local'}</span>
                   <span className="inline-flex items-center gap-1 font-bold text-brand-500 group-hover:gap-2">
-                    Reservar <ArrowRight className="size-4 transition-all" />
+                    {s.reservable ? 'Reservar' : 'Ver productos'} <ArrowRight className="size-4 transition-all" />
                   </span>
                 </p>
               </div>

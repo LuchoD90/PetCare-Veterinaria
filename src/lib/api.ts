@@ -31,6 +31,7 @@ export type Servicio = {
   precio: number;
   icono: string;
   imagen: string | null;
+  reservable: boolean;
 };
 
 export type Producto = {

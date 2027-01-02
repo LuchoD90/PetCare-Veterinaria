@@ -51,7 +51,7 @@ export default function Reservar() {
   useEffect(() => {
     const slug = params.get('servicio');
     if (slug && servicios.data && servicioId === null) {
-      const found = servicios.data.find((s) => s.slug === slug);
+      const found = servicios.data.find((s) => s.slug === slug && s.reservable);
       if (found) {
         setServicioId(found.id);
         setStep(1);
@@ -123,7 +123,7 @@ export default function Reservar() {
           <div>
             <h2 className="text-xl font-semibold text-brand-900">¿Qué necesitás?</h2>
             <div className="mt-5 grid gap-3 sm:grid-cols-2">
-              {servicios.data?.map((s) => (
+              {servicios.data?.filter((s) => s.reservable).map((s) => (
                 <button
                   key={s.id}
                   onClick={() => {

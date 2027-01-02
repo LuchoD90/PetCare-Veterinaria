@@ -63,7 +63,7 @@ route('GET', '/health', async () => {
 route('GET', '/servicios', async () =>
   json(
     await query(
-      `select id, slug, nombre, descripcion, detalle, duracion_min, precio::float as precio, icono, imagen
+      `select id, slug, nombre, descripcion, detalle, duracion_min, precio::float as precio, icono, imagen, reservable
          from servicios where activo order by orden, id`,
     ),
   ),
@@ -195,7 +195,7 @@ route('POST', '/turnos', async ({ request }) => {
   if (problem) throw new HttpError(400, problem);
   const mascota = await one(`select id from mascotas where id=$1 and user_id=$2`, [int(body.mascotaId, 'Mascota'), user.id]);
   if (!mascota) throw new HttpError(400, 'Elegí una de tus mascotas.');
-  const servicio = await one(`select id from servicios where id=$1 and activo`, [int(body.servicioId, 'Servicio')]);
+  const servicio = await one(`select id from servicios where id=$1 and activo and reservable`, [int(body.servicioId, 'Servicio')]);
   if (!servicio) throw new HttpError(400, 'Elegí un servicio de la lista.');
   const pending = await one<{ n: number }>(
     `select count(*)::int as n from turnos where user_id=$1 and estado in ('programado','confirmado') and fecha >= $2`,

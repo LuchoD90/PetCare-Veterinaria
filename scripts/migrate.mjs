@@ -42,6 +42,8 @@ create table if not exists servicios (
   orden int not null default 0
 );
 
+alter table servicios add column if not exists reservable boolean not null default true;
+
 create table if not exists mascotas (
   id serial primary key,
   user_id text not null references "user"(id) on delete cascade,
@@ -96,7 +98,7 @@ create table if not exists mensajes (
 `;
 
 const SERVICIOS = [
-  ['consulta-clinica', 'Clínica y cirugía', 'Consultas clínicas, pequeñas cirugías, internación corta y seguimiento personalizado.', 'Atención de profesionales especializados en todas las áreas de la medicina veterinaria. Incluye revisión general, diagnóstico y plan de tratamiento.', 30, 18000, 'stethoscope', 'https://images.unsplash.com/photo-1770836037289-e00e5f351d11?auto=format&fit=crop&q=75&w=900&h=600', 1],
+  ['consulta-clinica', 'Clínica y cirugía', 'Consultas clínicas, pequeñas cirugías, internación corta y seguimiento personalizado.', 'Atención de profesionales especializados en todas las áreas de la medicina veterinaria. Incluye revisión general, diagnóstico y plan de tratamiento.', 30, 18000, 'stethoscope', 'https://images.unsplash.com/photo-1770836037949-c5e8db65aa86?auto=format&fit=crop&q=75&w=900&h=600', 1],
   ['vacunacion', 'Vacunación', 'Plan de vacunas con carnet y recordatorios. Asesoramos sobre requisitos para viajes.', 'Vacunas obligatorias y opcionales para perros y gatos, con carnet de vacunación y seguimiento del calendario.', 30, 15000, 'syringe', 'https://images.unsplash.com/photo-1770836037275-38b44e4b101f?auto=format&fit=crop&q=75&w=900&h=600', 2],
   ['bano-peluqueria', 'Baño y peluquería', 'Baño, corte, peinado y corte de uñas. Buscamos y entregamos a domicilio.', 'Productos hipoalergénicos, secado con cuidado y corte según la raza. Consultá por el servicio de traslado.', 60, 22000, 'bath', 'https://images.unsplash.com/photo-1719464454959-9cf304ef4774?auto=format&fit=crop&q=75&w=900&h=600', 3],
   ['radiologia-ecografia', 'Radiología y ecografía', 'Estudios por imágenes en el día para diagnosticar con precisión.', 'Radiografía digital y ecografía abdominal con informe del especialista.', 30, 35000, 'scan', 'https://images.unsplash.com/photo-1770836037183-e0b4471fe2c0?auto=format&fit=crop&q=75&w=900&h=600', 4],
@@ -136,6 +138,7 @@ async function main() {
         s,
       );
     }
+    await client.query(`update servicios set reservable = false where slug in ('farmacia', 'pet-shop')`);
     const { rows } = await client.query('select count(*)::int as n from productos');
     if (rows[0].n === 0) {
       for (const p of PRODUCTOS) {

@@ -5,7 +5,7 @@ import { SectionTitle } from '../components/ui';
 import { PHOTOS, unsplash } from '../lib/images';
 
 const FOTOS = [
-  { src: unsplash(PHOTOS.dientes, 1200, 900), alt: 'Control dental de un paciente' },
+  { src: unsplash(PHOTOS.dientes, 1200, 900), alt: 'Cachorro descansando' },
   { src: unsplash(PHOTOS.quirofano, 1200, 900), alt: 'Quirófano equipado' },
   { src: unsplash(PHOTOS.gatoYPerro, 1200, 900), alt: 'Un gato y un perro descansando juntos' },
   { src: unsplash(PHOTOS.cachorro, 1200, 900), alt: 'Cachorro mirando a cámara' },
