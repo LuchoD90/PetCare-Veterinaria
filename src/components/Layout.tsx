@@ -16,6 +16,18 @@ export function Logo({ className = 'h-11' }: { className?: string }) {
   return <img src="/img/logo.webp" alt="PetCare Servicios Veterinarios" className={`${className} w-auto`} width={463} height={276} />;
 }
 
+function Wordmark() {
+  return (
+    <span className="flex items-center gap-2.5">
+      <img src="/img/icono.png" alt="" className="size-10" width={128} height={128} />
+      <span className="leading-none">
+        <span className="block font-display text-xl font-semibold text-brand-900">PetCare</span>
+        <span className="block text-[10px] font-extrabold tracking-[0.2em] text-brand-500 uppercase">Servicios veterinarios</span>
+      </span>
+    </span>
+  );
+}
+
 function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -45,7 +57,7 @@ function Header() {
     <header className={`sticky top-0 z-40 transition ${scrolled ? 'bg-white/90 shadow-sm backdrop-blur' : 'bg-brand-50/80 backdrop-blur'}`}>
       <div className="container-page flex h-16 items-center justify-between gap-4">
         <Link to="/" aria-label="PetCare, inicio">
-          <Logo className="h-10" />
+          <Wordmark />
         </Link>
         <nav className="hidden items-center gap-1 lg:flex" aria-label="Principal">
           {NAV.map((item) => (
