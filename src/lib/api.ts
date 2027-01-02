@@ -7,7 +7,11 @@ export class ApiError extends Error {
   }
 }
 
+import { DEMO } from './demo';
+
 export async function api<T = unknown>(path: string, options: { method?: string; body?: unknown } = {}): Promise<T> {
+  const demo = DEMO[path.split('?')[0]];
+  if (demo && !options.body) return demo as T;
   const response = await fetch(`/api${path}`, {
     method: options.method ?? (options.body ? 'POST' : 'GET'),
     headers: options.body ? { 'content-type': 'application/json' } : undefined,

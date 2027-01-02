@@ -70,6 +70,8 @@ const router = createBrowserRouter([
               { path: 'mensajes', element: admin(<AdminMensajes />) },
             ],
           },
+          { path: '/demo-reservar', element: <Reservar /> },
+          { path: '/demo-panel', element: admin(<AdminLayout />), children: [{ index: true, element: admin(<AdminResumen />) }] },
           { path: '*', element: <NotFound /> },
         ],
       },
